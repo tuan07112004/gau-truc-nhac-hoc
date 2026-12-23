@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GauTruc//HocTiengTrung//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hoc-tieng-trung-1415@gau-truc
+DTSTAMP:20261223T000000Z
+DTSTART:20261224T141500
+DTEND:20261224T143000
+RRULE:FREQ=DAILY
+SUMMARY:🐼 Đến giờ học tiếng Trung rồi!
+DESCRIPTION:Mở app Gấu Trúc học 10–15 phút nhé.\n千里之行，始于足下。Đi nghìn dặm cũng bắt đầu từ một bước chân.\n\nhttps://claude.ai/artifact/FiFGtHY6Kyi74hKkj3Qt73
+URL:https://claude.ai/artifact/FiFGtHY6Kyi74hKkj3Qt73
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🐼 Đến giờ học tiếng Trung rồi!
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

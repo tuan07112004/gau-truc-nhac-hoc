@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhắc học tiếng Trung · Gấu Trúc</title>
+<meta name="theme-color" content="#eaf5fc">
+<style>
+  :root { --pri: #1670c2; --ink: #18293a; --mute: #566a7d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: linear-gradient(180deg, #dff0fb, #f4f9fd 320px) no-repeat, #f4f9fd; }
+  main { max-width: 520px; margin: 0 auto; padding: 22px 16px 40px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 6px 0 4px; text-align: center; }
+  .sub { text-align: center; color: var(--mute); margin: 0 0 18px; }
+  .card { background: #fff; border-radius: 18px; padding: 16px; margin: 0 0 14px; box-shadow: 0 2px 4px #0d3b6612, 0 10px 24px #0d3b6614; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+  .row b { font-size: 18px; }
+  input[type=time] { font: inherit; font-size: 20px; padding: 8px 10px; border: 2px solid #cfe2f1; border-radius: 12px; width: 150px; background: #fff; color: var(--ink); }
+  a.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 58px; border-radius: 16px; background: linear-gradient(180deg, #2a86d8, #1670c2); color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; margin: 10px 0; box-shadow: 0 6px 16px #1670c244; text-align: center; padding: 8px 12px; }
+  a.btn.l { background: #fff; color: var(--pri); box-shadow: inset 0 0 0 2px #cfe2f1; }
+  ol { padding-left: 22px; margin: 6px 0; } li { margin: 4px 0; }
+  .mute { color: var(--mute); font-size: 15px; }
+  .q { text-align: center; } .q .zh { font-size: 26px; margin: 4px 0; } .q .vi { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🐼 Nhắc học tiếng Trung</h1>
+  <p class="sub">Mỗi ngày điện thoại báo 2 lần, có tiếng, kể cả khi không mở app.</p>
+
+  <div class="card">
+    <div class="row"><b>Lần 1</b><input type="time" id="t1" step="900" value="12:00"></div>
+    <div class="row"><b>Lần 2</b><input type="time" id="t2" step="900" value="20:00"></div>
+    <p class="mute" style="margin:6px 0 0">Giờ được làm tròn theo 15 phút.</p>
+  </div>
+
+  <a class="btn" id="a1" href="lich/1200.ics">🔔 Thêm lần 1 (12:00) vào Lịch</a>
+  <a class="btn" id="a2" href="lich/2000.ics">🔔 Thêm lần 2 (20:00) vào Lịch</a>
+
+  <div class="card">
+    <b>Bấm nút xong</b>
+    <ol>
+      <li>iPhone hiện lịch nhắc: bấm <b>Thêm vào Lịch</b> (hoặc <b>Thêm tất cả</b>).</li>
+      <li>Làm tiếp với nút lần 2.</li>
+      <li>Nếu báo mà không có tiếng: <b>Cài đặt → Âm thanh → Thông báo lịch</b>, chọn một tiếng chuông.</li>
+    </ol>
+    <p class="mute" style="margin:6px 0 0">Nút không chạy? Hãy mở trang này bằng <b>Safari</b> (bấm giữ link → Mở trong Safari).</p>
+  </div>
+
+  <a class="btn l" href="https://claude.ai/artifact/FiFGtHY6Kyi74hKkj3Qt73">📚 Mở app Học chữ Hán cùng Gấu Trúc</a>
+
+  <div class="card q">
+    <div class="zh">千里之行，始于足下。</div>
+    <div class="mute">Qiān lǐ zhī xíng, shǐ yú zú xià.</div>
+    <div class="vi">Đi nghìn dặm cũng bắt đầu từ một bước chân.</div>
+  </div>
+</main>
+<script>
+  const p2 = x => String(x).padStart(2, '0');
+  const round = v => { const [h, m] = (v || '20:00').split(':').map(Number); const t = (Math.round((h * 60 + m) / 15) * 15) % 1440; return [Math.floor(t / 60), t % 60]; };
+  const qs = new URLSearchParams(location.search);
+  for (const k of ['t1', 't2']) {
+    const v = qs.get(k) || localStorage.getItem('nhac-' + k); if (v) document.getElementById(k).value = v;
+  }
+  function upd() {
+    [['t1', 'a1', 1], ['t2', 'a2', 2]].forEach(([t, a, n]) => {
+      const [h, m] = round(document.getElementById(t).value), s = p2(h) + ':' + p2(m);
+      document.getElementById(t).value = s; localStorage.setItem('nhac-' + t, s);
+      const el = document.getElementById(a); el.href = 'lich/' + p2(h) + p2(m) + '.ics'; el.textContent = '🔔 Thêm lần ' + n + ' (' + s + ') vào Lịch';
+    });
+  }
+  document.getElementById('t1').onchange = upd; document.getElementById('t2').onchange = upd; upd();
+</script>
+</body>
+</html>
