@@ -38,13 +38,23 @@
   <a class="btn" id="a2" href="lich/2000.ics">🔔 Thêm lần 2 (20:00) vào Lịch</a>
 
   <div class="card">
+    <b>Bấm mà không thấy gì? Dùng cách đăng ký lịch</b>
+    <a class="btn l" id="w1" href="webcal://tuan07112004.github.io/gau-truc-nhac-hoc/lich/1200.ics">📅 Đăng ký lần 1 (12:00)</a>
+    <a class="btn l" id="w2" href="webcal://tuan07112004.github.io/gau-truc-nhac-hoc/lich/2000.ics">📅 Đăng ký lần 2 (20:00)</a>
+    <ol>
+      <li>iPhone hỏi <b>Đăng ký lịch?</b> → bấm <b>Đăng ký</b>.</li>
+      <li>Ở màn hình tiếp theo, <b>tắt</b> mục <b>Xóa: Cảnh báo</b> (nếu có) để còn tiếng báo, rồi bấm <b>Thêm</b> / <b>Xong</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
     <b>Bấm nút xong</b>
     <ol>
       <li>iPhone hiện lịch nhắc: bấm <b>Thêm vào Lịch</b> (hoặc <b>Thêm tất cả</b>).</li>
       <li>Làm tiếp với nút lần 2.</li>
       <li>Nếu báo mà không có tiếng: <b>Cài đặt → Âm thanh → Thông báo lịch</b>, chọn một tiếng chuông.</li>
     </ol>
-    <p class="mute" style="margin:6px 0 0">Nút không chạy? Hãy mở trang này bằng <b>Safari</b> (bấm giữ link → Mở trong Safari).</p>
+    <p class="mute" style="margin:6px 0 0">Nút không chạy? Hãy mở trang này bằng <b>Safari</b>: chép link trang, mở Safari, dán vào ô địa chỉ. Mở trong Zalo, Messenger hay trong app Claude thì nút lịch thường không chạy.</p>
   </div>
 
   <a class="btn l" href="https://claude.ai/artifact/FiFGtHY6Kyi74hKkj3Qt73">📚 Mở app Học chữ Hán cùng Gấu Trúc</a>
@@ -67,6 +77,7 @@
       const [h, m] = round(document.getElementById(t).value), s = p2(h) + ':' + p2(m);
       document.getElementById(t).value = s; localStorage.setItem('nhac-' + t, s);
       const el = document.getElementById(a); el.href = 'lich/' + p2(h) + p2(m) + '.ics'; el.textContent = '🔔 Thêm lần ' + n + ' (' + s + ') vào Lịch';
+      const w = document.getElementById('w' + n); w.href = 'webcal://' + location.host + location.pathname.replace(/[^/]*$/, '') + 'lich/' + p2(h) + p2(m) + '.ics'; w.textContent = '📅 Đăng ký lần ' + n + ' (' + s + ')';
     });
   }
   document.getElementById('t1').onchange = upd; document.getElementById('t2').onchange = upd; upd();
