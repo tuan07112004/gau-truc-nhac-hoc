@@ -26,7 +26,12 @@
 <body>
 <main>
   <h1>🐼 Nhắc học tiếng Trung</h1>
-  <p class="sub">Mỗi ngày điện thoại báo 2 lần, có tiếng, kể cả khi không mở app.</p>
+  <p class="sub">Mỗi ngày điện thoại báo 2 lần, có tiếng, kể cả khi không mở app. Mỗi ngày thông báo hiện một câu châm ngôn tiếng Trung khác nhau (102 câu, có sẵn cho 2 năm).</p>
+
+  <div class="card" style="background:#fff7e6">
+    <b>Đã thêm lịch nhắc trước ngày 23/12/2026?</b>
+    <p class="mute" style="margin:4px 0 0">Hãy xóa lịch cũ trước để không bị báo 2 lần: mở <b>Lịch</b>, bấm vào sự kiện "Đến giờ học tiếng Trung rồi!" → <b>Xóa sự kiện</b> → <b>Xóa tất cả sự kiện tương lai</b>. Làm với cả 2 giờ, rồi thêm lại ở dưới.</p>
+  </div>
 
   <div class="card">
     <div class="row"><b>Lần 1</b><input type="time" id="t1" step="900" value="12:00"></div>
@@ -60,12 +65,16 @@
   <a class="btn l" href="https://claude.ai/artifact/FiFGtHY6Kyi74hKkj3Qt73">📚 Mở app Học chữ Hán cùng Gấu Trúc</a>
 
   <div class="card q">
-    <div class="zh">千里之行，始于足下。</div>
-    <div class="mute">Qiān lǐ zhī xíng, shǐ yú zú xià.</div>
-    <div class="vi">Đi nghìn dặm cũng bắt đầu từ một bước chân.</div>
+    <div class="mute" style="font-size:13px">Châm ngôn hôm nay</div>
+    <div class="zh" id="qh">千里之行，始于足下。</div>
+    <div class="mute" id="qp">Qiān lǐ zhī xíng, shǐ yú zú xià.</div>
+    <div class="vi" id="qv">Đi nghìn dặm cũng bắt đầu từ một bước chân.</div>
   </div>
 </main>
+<script>const dayNo = (d = new Date()) => Math.floor((d - d.getTimezoneOffset() * 60000) / 864e5);</script>
+<script src="cham-ngon.js"></script>
 <script>
+  try { const q = chamNgon(); qh.textContent = q.h; qp.textContent = q.p; qv.textContent = q.v + (q.ai ? ' (' + q.ai + ')' : ''); } catch (e) {}
   const p2 = x => String(x).padStart(2, '0');
   const round = v => { const [h, m] = (v || '20:00').split(':').map(Number); const t = (Math.round((h * 60 + m) / 15) * 15) % 1440; return [Math.floor(t / 60), t % 60]; };
   const qs = new URLSearchParams(location.search);
